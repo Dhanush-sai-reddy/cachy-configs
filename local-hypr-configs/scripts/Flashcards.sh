@@ -4,6 +4,7 @@
 # every workspace with a wallpaper-showing transparency. Flip with SUPER + F.
 set -uo pipefail
 
+# Override FLASHCARDS_DECK to use another JSON deck; progress stays in cache.
 hypr_dir="$HOME/.config/hypr"
 deck="${FLASHCARDS_DECK:-$hypr_dir/flashcards.json}"
 state="$HOME/.cache/hypr/flashcards"
@@ -14,6 +15,7 @@ title="Flashcards"
 
 mkdir -p "$state"
 
+# The loop runs inside the kitty window that displays the card.
 running() { pgrep -f "Flashcards.sh loop" >/dev/null 2>&1; }
 
 wrap() {
@@ -22,6 +24,7 @@ wrap() {
 }
 
 render() {
+    # Read the current card and face from JSON, then redraw the terminal view.
     local n idx flip subject face label color
     n=$(jq 'length' "$deck" 2>/dev/null || echo 0)
     if [[ ! "$n" =~ ^[0-9]+$ ]] || (( n == 0 )); then
@@ -55,6 +58,7 @@ render() {
 }
 
 loop() {
+    # Keep the card open and apply flip/next/prev commands sent through the FIFO.
     render
     [[ -p "$fifo" ]] || { rm -f "$fifo"; mkfifo "$fifo"; }
     exec 3< "$fifo"
@@ -86,6 +90,7 @@ loop() {
 }
 
 start() {
+    # Create the control FIFO and open a decorated-free, translucent kitty window.
     running && return 0
     [[ -f "$deck" ]] || { hyprctl notify 1 2500 "rgb(203,91,91)" "Flashcards: deck not found: $deck"; return 1; }
     rm -f "$fifo"; mkfifo "$fifo"
@@ -103,6 +108,7 @@ start() {
 }
 
 close() {
+    # Close both the kitty window and its reader loop, then remove its FIFO.
     hyprctl dispatch closewindow "title:$title" >/dev/null 2>&1 || true
     pkill -f "Flashcards.sh loop" >/dev/null 2>&1 || true
     rm -f "$fifo"
@@ -110,6 +116,7 @@ close() {
 }
 
 send() {
+    # Start the overlay if needed, then pass one command to its FIFO reader.
     if ! running; then
         start
         sleep 0.7
@@ -118,6 +125,7 @@ send() {
     printf '%s\n' "$1" > "$fifo"
 }
 
+# Commands are also bound in keybinds.lua: toggle, flip, next, prev and close.
 case "${1:-toggle}" in
     start|loop|close) "$1" ;;
     toggle)   if running; then close; else start; fi ;;
