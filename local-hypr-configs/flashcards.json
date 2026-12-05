@@ -1,0 +1,18 @@
+[
+  { "subject": "GATE · Algorithms", "question": "Time complexity of binary search on a sorted array of n elements?", "answer": "O(log n). Each step halves the search space." },
+  { "subject": "GATE · Data Structures", "question": "Which data structure gives O(1) amortized insert at both ends?", "answer": "Deque (double-ended queue), e.g. std::deque in C++." },
+  { "subject": "GATE · TOC", "question": "Is the language L = {a^n b^n | n >= 0} regular?", "answer": "No. It is context-free but not regular — a DFA cannot count unbounded n." },
+  { "subject": "GATE · OS", "question": "What does a semaphore's P (wait) operation do?", "answer": "Decrements the count; if it goes negative, the calling process blocks until V (signal) releases it." },
+  { "subject": "GATE · DBMS", "question": "What does ACID's 'I' guarantee?", "answer": "Isolation: concurrent transactions execute as if they were serial." },
+  { "subject": "GATE · Networks", "question": "TCP vs UDP: which guarantees ordered delivery?", "answer": "TCP. UDP is connectionless and makes no ordering or delivery guarantees." },
+  { "subject": "C++", "question": "What is the difference between std::vector and std::list?", "answer": "vector: contiguous memory, O(1) random access, costly middle insert. list: doubly linked, O(1) insert at iterator, no random access." },
+  { "subject": "C++", "question": "What does RAII stand for and why does it matter?", "answer": "Resource Acquisition Is Initialization: bind resource lifetime to object scope so destructors release it automatically (no leaks on exceptions)." },
+  { "subject": "C++", "question": "When should you use std::move instead of a copy?", "answer": "When you want to transfer ownership of a resource (e.g. into a container) and will not use the source value afterward." },
+  { "subject": "Coding · DSA", "question": "How do you detect a cycle in a linked list?", "answer": "Floyd's slow/fast pointer (tortoise and hare). If they meet, a cycle exists; O(n) time, O(1) space." },
+  { "subject": "Coding · DSA", "question": "Best data structure for sliding-window maximum?", "answer": "A monotonic deque storing indices in decreasing value order; front is the max. O(n) total." },
+  { "subject": "LLD", "question": "What does the Single Responsibility Principle say?", "answer": "A class should have one reason to change — one job, one area of responsibility." },
+  { "subject": "LLD", "question": "Strategy pattern in one line?", "answer": "Define a family of interchangeable algorithms behind a common interface and pick one at runtime." },
+  { "subject": "System Design", "question": "How do you scale reads for a read-heavy service?", "answer": "Add read replicas and a cache (Redis/CDN); route reads to replicas and keep writes on the primary." },
+  { "subject": "System Design", "question": "What is consistent hashing used for?", "answer": "Distributing keys across nodes so adding/removing a node remaps only ~K/N keys instead of all of them." },
+  { "subject": "System Design", "question": "CAP theorem: what must you trade during a network partition?", "answer": "Choose availability or consistency. With a partition, you cannot guarantee both at once." }
+]
